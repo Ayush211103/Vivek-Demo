@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Jha — Fashion Designer &amp; Merchandiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Montserrat:wght@200;300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f8f6f3;
+    --gray-100: #eeece9;
+    --gray-200: #d8d4cf;
+    --gray-400: #9a9590;
+    --gray-600: #5a5550;
+    --accent: #c9a96e;
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--black);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--black);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: all 0.18s ease;
+    opacity: 0.5;
+  }
+  .cursor-ring.hover { transform: translate(-50%, -50%) scale(2.2); opacity: 0.2; }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 2rem 4rem;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 1.1rem; font-weight: 400; letter-spacing: 0.12em;
+    color: var(--white); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--white);
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 0.5; }
+
+  /* Hero */
+  .hero {
+    height: 100vh; position: relative;
+    display: grid; grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-image-side {
+    position: relative; overflow: hidden;
+    background: var(--black);
+  }
+  /* Editorial fashion image via CSS art */
+  .hero-editorial {
+    width: 100%; height: 100%;
+    position: relative;
+    background: linear-gradient(160deg, #1a1a1a 0%, #0a0a0a 60%, #2a2a2a 100%);
+    overflow: hidden;
+  }
+  .hero-editorial::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 50% 30%, rgba(201,169,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 100% 60% at 50% 100%, rgba(201,169,110,0.05) 0%, transparent 60%);
+  }
+  .figure-silhouette {
+    position: absolute; bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 55%; height: 92%;
+  }
+  .figure-silhouette svg { width: 100%; height: 100%; }
+  .grain-overlay {
+    position: absolute; inset: 0; opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 128px 128px;
+    pointer-events: none;
+  }
+  .hero-content-side {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5rem 8rem 5rem;
+    background: var(--white);
+    position: relative;
+  }
+  .hero-index {
+    font-size: 0.6rem; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--gray-400);
+    margin-bottom: 3rem;
+  }
+  .hero-name {
+    font-family: var(--font-serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300; line-height: 0.92;
+    letter-spacing: -0.01em;
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+  }
+  .hero-name span { display: block; animation: slideUp 0.9s cubic-bezier(0.16,1,0.3,1) both; }
+  .hero-name span:nth-child(2) { animation-delay: 0.1s; }
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .hero-tagline {
+    font-size: 0.75rem; font-weight: 300; letter-spacing: 0.12em;
+    line-height: 1.9; color: var(--gray-600);
+    max-width: 28ch; margin-bottom: 4rem;
+    animation: fadeIn 1.2s ease 0.5s both;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 1.2rem;
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.28em;
+    text-transform: uppercase; color: var(--black);
+    text-decoration: none; padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--black);
+    transition: gap 0.3s ease;
+    animation: fadeIn 1.2s ease 0.7s both;
+    width: fit-content;
+  }
+  .hero-cta:hover { gap: 2rem; }
+  .hero-cta svg { width: 18px; }
+  .hero-scroll-indicator {
+    position: absolute; bottom: 3rem; left: 5rem;
+    font-size: 0.58rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gray-400);
+    display: flex; align-items: center; gap: 1rem;
+    writing-mode: horizontal-tb;
+  }
+  .scroll-line {
+    width: 40px; height: 1px; background: var(--gray-200);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute; inset: 0;
+    background: var(--black);
+    animation: scrollBar 2s ease infinite;
+  }
+  @keyframes scrollBar {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  .hero-year {
+    position: absolute; bottom: 3rem; right: 4rem;
+    font-family: var(--font-serif);
+    font-size: 0.75rem; color: var(--gray-400); letter-spacing: 0.1em;
+  }
+
+  /* Section shared */
+  section { padding: 8rem 4rem; }
+  .section-label {
+    font-size: 0.6rem; font-weight: 500; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem; display: block;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.2rem, 4vw, 3.8rem);
+    font-weight: 300; line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  /* Divider */
+  .thin-divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gray-200) 20%, var(--gray-200) 80%, transparent);
+    margin: 0 4rem; width: calc(100% - 8rem);
+  }
+
+  /* Featured Work */
+  .work-section { background: var(--white); }
+  .work-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 5rem;
+  }
+  .work-count {
+    font-family: var(--font-serif); font-size: 4rem; font-weight: 300;
+    color: var(--gray-200); letter-spacing: -0.02em;
+  }
+  .collections-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .collection-card {
+    position: relative; overflow: hidden;
+    aspect-ratio: 3/4; cursor: none;
+    background: var(--black);
+  }
+  .collection-card:first-child { grid-row: span 2; aspect-ratio: unset; }
+  .card-visual {
+    width: 100%; height: 100%;
+    transition: transform 0.7s cubic-bezier(0.16,1,0.3,1);
+    position: relative;
+  }
+  .collection-card:hover .card-visual { transform: scale(1.04); }
+  /* Card visuals as CSS art */
+  .cv-1 { background: linear-gradient(180deg, #1c1c1c 0%, #2e2e2e 40%, #141414 100%); }
+  .cv-2 { background: linear-gradient(160deg, #2a2520 0%, #1a1a1a 100%); }
+  .cv-3 { background: linear-gradient(200deg, #0f1219 0%, #1e2430 100%); }
+  .cv-4 { background: linear-gradient(180deg, #1e1a16 0%, #2c2418 100%); }
+  .cv-5 { background: linear-gradient(160deg, #171717 0%, #2a2a2a 100%); }
+  .card-texture {
+    position: absolute; inset: 0; opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+  .card-accent-line {
+    position: absolute; top: 2.5rem; left: 2rem;
+    width: 28px; height: 1px; background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.4s, width 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .collection-card:hover .card-accent-line { opacity: 1; width: 50px; }
+  .card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2.5rem 2rem 2rem;
+    background: linear-gradient(0deg, rgba(0,0,0,0.88) 0%, transparent 100%);
+    color: var(--white);
+    transform: translateY(8px);
+    transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);
+  }
+  .collection-card:hover .card-info { transform: translateY(0); }
+  .card-year {
+    font-size: 0.58rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 0.5rem; display: block;
+  }
+  .card-name {
+    font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;
+    line-height: 1.1; margin-bottom: 0.6rem;
+  }
+  .card-desc {
+    font-size: 0.65rem; font-weight: 300; letter-spacing: 0.05em;
+    color: rgba(248,246,243,0.65); line-height: 1.7;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .collection-card:hover .card-desc { max-height: 5rem; }
+  /* SVG figure in cards */
+  .card-figure { position: absolute; bottom: 0; right: 0; opacity: 0.12; height: 80%; width: auto; }
+
+  /* Case Study */
+  .case-section { background: var(--black); color: var(--white); padding: 8rem 4rem; }
+  .case-section .section-label { color: var(--accent); }
+  .case-section .section-title { color: var(--white); }
+  .case-grid {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 6rem;
+    margin-top: 5rem; align-items: start;
+  }
+  .case-visual {
+    position: sticky; top: 6rem;
+    aspect-ratio: 2/3;
+    background: #1a1a1a;
+    overflow: hidden; border: 1px solid #2a2a2a;
+  }
+  .case-visual-inner {
+    width: 100%; height: 100%; position: relative;
+    background: linear-gradient(180deg, #111 0%, #1e1a16 100%);
+  }
+  .case-visual-label {
+    position: absolute; top: 2rem; left: 2rem;
+    font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--accent); writing-mode: vertical-rl; transform: rotate(180deg);
+  }
+  .case-num {
+    position: absolute; bottom: 2rem; right: 2rem;
+    font-family: var(--font-serif); font-size: 5rem; font-weight: 300;
+    color: rgba(255,255,255,0.06); line-height: 1;
+  }
+  .case-content { display: flex; flex-direction: column; gap: 3.5rem; }
+  .case-project-name {
+    font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+    border-bottom: 1px solid #2a2a2a; padding-bottom: 2rem;
+  }
+  .case-block-label {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem; display: block;
+  }
+  .case-block-text {
+    font-size: 0.85rem; font-weight: 300; line-height: 1.9;
+    color: rgba(248,246,243,0.72); letter-spacing: 0.02em;
+  }
+  .case-block-title {
+    font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400;
+    margin-bottom: 0.8rem; color: var(--white);
+  }
+  .case-metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    padding: 2.5rem 0; border-top: 1px solid #2a2a2a; border-bottom: 1px solid #2a2a2a;
+  }
+  .metric-value {
+    font-family: var(--font-serif); font-size: 2.8rem; font-weight: 300;
+    line-height: 1; margin-bottom: 0.4rem;
+  }
+  .metric-label { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray-400); }
+
+  /* About */
+  .about-section { background: var(--gray-100); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8rem;
+    align-items: start; margin-top: 5rem;
+  }
+  .about-portrait {
+    aspect-ratio: 3/4; background: #1a1a1a;
+    position: relative; overflow: hidden;
+  }
+  .about-portrait-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(200deg, #2a2a2a 0%, #0f0f0f 100%);
+    position: relative;
+  }
+  .portrait-initials {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    font-family: var(--font-serif); font-size: 7rem; font-weight: 300;
+    color: rgba(255,255,255,0.06); letter-spacing: -0.04em; user-select: none;
+  }
+  .about-portrait-tag {
+    position: absolute; bottom: 2.5rem; left: 2.5rem;
+    font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--white); background: var(--black); padding: 0.6rem 1.2rem;
+  }
+  .about-text-area { padding-top: 1rem; }
+  .about-intro {
+    font-family: var(--font-serif); font-size: 1.45rem; font-weight: 300;
+    line-height: 1.65; color: var(--black); margin-bottom: 2rem;
+    font-style: italic;
+  }
+  .about-body {
+    font-size: 0.82rem; font-weight: 300; line-height: 1.9;
+    color: var(--gray-600); letter-spacing: 0.02em; margin-bottom: 3rem;
+  }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .skill-item {
+    padding: 1.2rem 0; border-top: 1px solid var(--gray-200);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .skill-name {
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .skill-dots { display: flex; gap: 4px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gray-200); }
+  .dot.filled { background: var(--black); }
+
+  /* Contact */
+  .contact-section {
+    background: var(--black); color: var(--white);
+    text-align: center; padding: 10rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(201,169,110,0.06) 0%, transparent 70%);
+  }
+  .contact-section .section-label { justify-content: center; }
+  .contact-headline {
+    font-family: var(--font-serif);
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    font-weight: 300; line-height: 1.0; letter-spacing: -0.02em;
+    color: var(--white); margin: 1.5rem auto 1rem;
+    max-width: 14ch;
+  }
+  .contact-headline em { font-style: italic; color: var(--accent); }
+  .contact-sub {
+    font-size: 0.78rem; font-weight: 300; letter-spacing: 0.08em;
+    color: rgba(248,246,243,0.5); margin-bottom: 4rem;
+    max-width: 45ch; margin-left: auto; margin-right: auto;
+    line-height: 1.8;
+  }
+  .contact-buttons { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--white); color: var(--black);
+    padding: 1.1rem 2.8rem;
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.3s, color 0.3s;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 1rem;
+    border: 1px solid rgba(248,246,243,0.25); color: var(--white);
+    padding: 1.1rem 2.8rem;
+    font-size: 0.65rem; font-weight: 400; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-email {
+    margin-top: 5rem;
+    font-family: var(--font-serif); font-size: 1.1rem;
+    font-style: italic; color: rgba(248,246,243,0.35); letter-spacing: 0.05em;
+    text-decoration: none; transition: color 0.3s;
+  }
+  .contact-email:hover { color: var(--accent); }
+
+  /* Footer */
+  footer {
+    background: #050505; color: rgba(248,246,243,0.3);
+    padding: 2.5rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  footer a { color: inherit; text-decoration: none; transition: color 0.2s; }
+  footer a:hover { color: var(--white); }
+  .footer-links { display: flex; gap: 2rem; }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.35s; }
+  .reveal-delay-4 { transition-delay: 0.5s; }
+
+  /* Marquee */
+  .marquee-strip {
+    background: var(--black); color: var(--white);
+    padding: 1.1rem 0; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .marquee-inner {
+    display: flex; gap: 0;
+    animation: marqueeScroll 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+    padding: 0 3rem; color: rgba(248,246,243,0.35);
+  }
+  .marquee-dot { color: var(--accent); }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; height: auto; min-height: 100vh; }
+    .hero-image-side { height: 55vh; }
+    .hero-content-side { padding: 4rem 2rem; }
+    section { padding: 5rem 2rem; }
+    .work-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .collections-grid { grid-template-columns: 1fr 1fr; }
+    .collection-card:first-child { grid-row: span 1; aspect-ratio: 3/4; }
+    .case-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .case-visual { position: static; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .contact-section { padding: 6rem 2rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .thin-divider { margin: 0 2rem; width: calc(100% - 4rem); }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" style="left: 240px; top: 59px;"></div>
+<div class="cursor-ring" id="cursorRing" style="left: 240px; top: 59px;"></div>
+
+<!-- Navigation -->
+<nav>
+  <a href="#" class="nav-logo">Vivek Jha</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#case-study">Case Study</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-image-side">
+    <div class="hero-editorial">
+      <div class="grain-overlay"></div>
+      <div class="figure-silhouette">
+        <svg viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+          <!-- Elegant fashion silhouette -->
+          <defs>
+            <linearGradient id="figGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.18"></stop>
+              <stop offset="100%" stop-color="#888" stop-opacity="0.08"></stop>
+            </linearGradient>
+            <filter id="blur1"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter>
+          </defs>
+          <!-- Head -->
+          <ellipse cx="150" cy="62" rx="28" ry="35" fill="url(#figGrad)" filter="url(#blur1)"></ellipse>
+          <!-- Neck -->
+          <rect x="142" y="92" width="16" height="22" fill="url(#figGrad)" filter="url(#blur1)"></rect>
+          <!-- Shoulders / Jacket wide structure -->
+          <path d="M80,115 Q115,105 150,112 Q185,105 220,115 L225,145 Q190,138 150,140 Q110,138 75,145 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.9"></path>
+          <!-- Jacket body -->
+          <path d="M88,145 Q110,142 150,144 Q190,142 212,145 L208,300 Q185,295 150,296 Q115,295 92,300 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.85"></path>
+          <!-- Lapels -->
+          <path d="M150,120 L128,145 L142,175 Z" fill="rgba(201,169,110,0.12)" filter="url(#blur1)"></path>
+          <path d="M150,120 L172,145 L158,175 Z" fill="rgba(201,169,110,0.12)" filter="url(#blur1)"></path>
+          <!-- Belt line -->
+          <rect x="92" y="290" width="116" height="8" fill="rgba(201,169,110,0.2)" filter="url(#blur1)"></rect>
+          <!-- Trousers left -->
+          <path d="M92,298 Q108,300 126,298 L124,520 Q115,522 100,520 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.75"></path>
+          <!-- Trousers right -->
+          <path d="M174,298 Q192,300 208,298 L200,520 Q185,522 176,520 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.75"></path>
+          <!-- Trouser gap shadow -->
+          <ellipse cx="150" cy="330" rx="10" ry="30" fill="rgba(0,0,0,0.25)" filter="url(#blur1)"></ellipse>
+          <!-- Left arm -->
+          <path d="M88,145 Q72,160 65,220 Q70,235 82,230 Q88,175 100,155 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.8"></path>
+          <!-- Right arm -->
+          <path d="M212,145 Q228,160 235,220 Q230,235 218,230 Q212,175 200,155 Z" fill="url(#figGrad)" filter="url(#blur1)" opacity="0.8"></path>
+          <!-- Shoes left -->
+          <ellipse cx="108" cy="530" rx="22" ry="10" fill="rgba(201,169,110,0.15)" filter="url(#blur1)"></ellipse>
+          <!-- Shoes right -->
+          <ellipse cx="192" cy="530" rx="22" ry="10" fill="rgba(201,169,110,0.15)" filter="url(#blur1)"></ellipse>
+          <!-- Pocket square accent -->
+          <path d="M112,168 L118,162 L124,165 L120,174 Z" fill="rgba(201,169,110,0.4)"></path>
+          <!-- Button line -->
+          <line x1="150" y1="180" x2="150" y2="288" stroke="rgba(201,169,110,0.15)" stroke-width="1" stroke-dasharray="4,5"></line>
+        </svg>
+      </div>
+      <!-- Decorative lines -->
+      <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;" preserveAspectRatio="none">
+        <line x1="10%" y1="0" x2="10%" y2="100%" stroke="rgba(201,169,110,0.06)" stroke-width="1"></line>
+        <line x1="90%" y1="0" x2="90%" y2="100%" stroke="rgba(201,169,110,0.06)" stroke-width="1"></line>
+        <line x1="0" y1="20%" x2="100%" y2="20%" stroke="rgba(201,169,110,0.04)" stroke-width="1"></line>
+      </svg>
+      <!-- Collection label -->
+      <div style="position:absolute;top:3rem;left:2.5rem;writing-mode:vertical-rl;transform:rotate(180deg);font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(201,169,110,0.5);font-family:'Montserrat',sans-serif;font-weight:400;">SS 2025 — Portfolio</div>
+    </div>
+  </div>
+
+  <div class="hero-content-side">
+    <span class="hero-index">01 / Introduction</span>
+    <h1 class="hero-name">
+      <span>Vivek</span>
+      <span>Jha</span>
+    </h1>
+    <p class="hero-tagline">Fashion Designer &amp; Merchandiser crafting production-ready collections from concept to showroom floor.</p>
+    <a href="#work" class="hero-cta">
+      View Collections
+      <svg viewBox="0 0 24 8" fill="none" stroke="currentColor" stroke-width="1.2">
+        <line x1="0" y1="4" x2="20" y2="4"></line>
+        <polyline points="16,1 20,4 16,7"></polyline>
+      </svg>
+    </a>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+    <span class="hero-year">© 2025</span>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span class="marquee-item">Fashion Design <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Merchandising <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Production Development <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Collection Planning <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Technical Specification <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Trend Forecasting <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Fashion Design <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Merchandising <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Production Development <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Collection Planning <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Technical Specification <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Trend Forecasting <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- Featured Work -->
+<section class="work-section" id="work">
+  <div class="work-header reveal visible">
+    <div>
+      <span class="section-label">02 / Featured Work</span>
+      <h2 class="section-title">Selected<br>Collections</h2>
+    </div>
+    <span class="work-count">05</span>
+  </div>
+
+  <div class="collections-grid">
+    <!-- Card 1 - Large -->
+    <div class="collection-card reveal visible">
+      <div class="card-visual cv-1">
+        <div class="card-texture"></div>
+        <!-- Tall garment silhouette -->
+        <svg style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:75%;opacity:0.18;" viewBox="0 0 120 300" preserveAspectRatio="xMidYMax meet">
+          <path d="M35,0 Q60,5 85,0 L95,40 Q80,38 60,39 Q40,38 25,40 Z" fill="white"></path>
+          <path d="M25,40 Q40,38 60,39 Q80,38 95,40 L92,200 Q80,198 60,199 Q40,198 28,200 Z" fill="white"></path>
+          <line x1="60" y1="55" x2="60" y2="198" stroke="white" stroke-width="0.5" opacity="0.4"></line>
+          <path d="M28,200 Q36,202 50,200 L48,295 Q40,297 30,295 Z" fill="white"></path>
+          <path d="M92,200 Q80,202 70,200 L72,295 Q80,297 90,295 Z" fill="white"></path>
+        </svg>
+        <div class="card-accent-line"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-year">2025</span>
+        <div class="card-name">Monsoon Reverie</div>
+        <p class="card-desc">A 24-piece RTW collection drawing from Rajasthani craft traditions — hand-block prints on natural linen, fluid silhouettes for the modern South Asian wardrobe.</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="collection-card reveal reveal-delay-1 visible">
+      <div class="card-visual cv-2">
+        <div class="card-texture"></div>
+        <svg style="position:absolute;bottom:0;right:1rem;height:70%;opacity:0.15;" viewBox="0 0 100 220" preserveAspectRatio="xMidYMax meet">
+          <ellipse cx="50" cy="22" rx="18" ry="22" fill="white"></ellipse>
+          <path d="M32,44 Q50,40 68,44 L74,90 Q62,88 50,89 Q38,88 26,90 Z" fill="white"></path>
+          <path d="M26,90 L24,180 Q36,182 50,181 Q64,182 76,180 L74,90 Z" fill="white"></path>
+          <path d="M24,180 Q30,182 42,180 L40,215 Q34,217 26,215 Z" fill="white"></path>
+          <path d="M76,180 Q70,182 58,180 L60,215 Q66,217 74,215 Z" fill="white"></path>
+        </svg>
+        <div class="card-accent-line"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-year">2024</span>
+        <div class="card-name">Noir Latitude</div>
+        <p class="card-desc">Menswear capsule exploring structured minimalism. Tailored in Japanese wool-blend, zero-waste pattern cutting.</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="collection-card reveal reveal-delay-2 visible">
+      <div class="card-visual cv-3">
+        <div class="card-texture"></div>
+        <svg style="position:absolute;bottom:0;left:50%;transform:translateX(-40%);height:65%;opacity:0.15;" viewBox="0 0 120 220" preserveAspectRatio="xMidYMax meet">
+          <ellipse cx="60" cy="22" rx="20" ry="24" fill="white"></ellipse>
+          <path d="M18,50 Q38,42 60,44 Q82,42 102,50 L108,80 Q86,76 60,77 Q34,76 12,80 Z" fill="white"></path>
+          <path d="M12,80 L10,180 Q36,182 60,181 Q84,182 110,180 L108,80 Z" fill="white"></path>
+          <path d="M10,180 Q18,210 30,215 L38,215 Q30,205 28,180 Z" fill="white"></path>
+          <path d="M110,180 Q102,210 90,215 L82,215 Q90,205 92,180 Z" fill="white"></path>
+        </svg>
+        <div class="card-accent-line"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-year">2024</span>
+        <div class="card-name">Salt &amp; Archive</div>
+        <p class="card-desc">Coastal nostalgia interpreted through linen and raw silk. Womenswear resort collection, 18 looks.</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="collection-card reveal reveal-delay-1 visible">
+      <div class="card-visual cv-4">
+        <div class="card-texture"></div>
+        <div class="card-accent-line"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-year">2023</span>
+        <div class="card-name">Meridian</div>
+        <p class="card-desc">Resort 2024 — 30-piece mixed-gender collection. Contemporary Indian luxury for global markets.</p>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="collection-card reveal reveal-delay-2 visible">
+      <div class="card-visual cv-5">
+        <div class="card-texture"></div>
+        <div class="card-accent-line"></div>
+      </div>
+      <div class="card-info">
+        <span class="card-year">2023</span>
+        <div class="card-name">Concrete Pastoral</div>
+        <p class="card-desc">Urban streetwear meets artisan weave. 12-piece capsule for D2C launch, fully production-ready.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="thin-divider"></div>
+
+<!-- Case Study -->
+<section class="case-section" id="case-study">
+  <span class="section-label reveal visible">03 / Case Study</span>
+  <h2 class="section-title reveal reveal-delay-1 visible">Deep Dive:<br>Monsoon Reverie</h2>
+
+  <div class="case-grid">
+    <div class="case-visual reveal visible">
+      <div class="case-visual-inner">
+        <div class="case-visual-label">SS 2025</div>
+        <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:65%;height:70%;opacity:0.22;" viewBox="0 0 200 380" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="caseGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.9"></stop>
+              <stop offset="100%" stop-color="#888" stop-opacity="0.4"></stop>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="40" rx="32" ry="38" fill="url(#caseGrad)"></ellipse>
+          <rect x="90" y="74" width="20" height="26" fill="url(#caseGrad)"></rect>
+          <path d="M45,100 Q72,92 100,95 Q128,92 155,100 L162,145 Q130,140 100,141 Q70,140 38,145 Z" fill="url(#caseGrad)"></path>
+          <path d="M38,145 Q60,141 100,143 Q140,141 162,145 L158,260 Q130,255 100,256 Q70,255 42,260 Z" fill="url(#caseGrad)"></path>
+          <path d="M42,260 Q54,263 72,260 L70,360 Q58,363 44,360 Z" fill="url(#caseGrad)"></path>
+          <path d="M158,260 Q146,263 128,260 L130,360 Q142,363 156,360 Z" fill="url(#caseGrad)"></path>
+          <path d="M38,145 Q24,158 18,205 Q24,218 36,214 Q42,168 55,152 Z" fill="url(#caseGrad)"></path>
+          <path d="M162,145 Q176,158 182,205 Q176,218 164,214 Q158,168 145,152 Z" fill="url(#caseGrad)"></path>
+          <line x1="100" y1="110" x2="100" y2="258" stroke="rgba(201,169,110,0.3)" stroke-width="1" stroke-dasharray="5,6"></line>
+          <rect x="58" y="154" width="14" height="5" rx="2" fill="rgba(201,169,110,0.5)"></rect>
+        </svg>
+        <!-- Decorative block-print motif -->
+        <svg style="position:absolute;bottom:3rem;right:3rem;width:80px;height:80px;opacity:0.12;" viewBox="0 0 80 80">
+          <rect x="10" y="10" width="60" height="60" fill="none" stroke="#c9a96e" stroke-width="1"></rect>
+          <rect x="20" y="20" width="40" height="40" fill="none" stroke="#c9a96e" stroke-width="0.5"></rect>
+          <line x1="10" y1="40" x2="70" y2="40" stroke="#c9a96e" stroke-width="0.5"></line>
+          <line x1="40" y1="10" x2="40" y2="70" stroke="#c9a96e" stroke-width="0.5"></line>
+          <circle cx="40" cy="40" r="8" fill="none" stroke="#c9a96e" stroke-width="0.5"></circle>
+        </svg>
+        <div class="case-num">01</div>
+      </div>
+    </div>
+
+    <div class="case-content reveal reveal-delay-2 visible">
+      <div class="case-project-name">Monsoon Reverie<br><em style="font-style:italic;font-size:0.7em;color:rgba(248,246,243,0.45);font-family:'Montserrat',sans-serif;font-weight:300;letter-spacing:0.08em;">RTW Collection — SS 2025</em></div>
+
+      <div>
+        <span class="case-block-label">The Problem</span>
+        <h3 class="case-block-title">Bridging craft heritage and market-ready production</h3>
+        <p class="case-block-text">A Jaipur-based fashion house needed a 24-piece RTW line that authentically honoured block-print traditions while meeting the cost and lead-time expectations of modern retail buyers. Prior attempts had resulted in beautiful samples that died in production due to inconsistent artisan output and unscalable construction methods.</p>
+      </div>
+
+      <div>
+        <span class="case-block-label">The Approach</span>
+        <h3 class="case-block-title">Design meets production thinking from day one</h3>
+        <p class="case-block-text">Working in-residence with the block-printing co-operative in Sanganer, I mapped repeat modules that could be standardised without losing the hand-made character. Silhouettes were designed around the natural selvedge widths to minimise fabric waste. Each tech pack included print placement tolerances and contingency colourways, ensuring buyers and production could reference the same document from first sample to bulk order.</p>
+      </div>
+
+      <div class="case-metrics">
+        <div>
+          <div class="metric-value">24</div>
+          <div class="metric-label">Looks Delivered</div>
+        </div>
+        <div>
+          <div class="metric-value">18%</div>
+          <div class="metric-label">Fabric Waste Saved</div>
+        </div>
+        <div>
+          <div class="metric-value">3</div>
+          <div class="metric-label">Retail Buyers Secured</div>
+        </div>
+      </div>
+
+      <div>
+        <span class="case-block-label">The Outcome</span>
+        <h3 class="case-block-title">Collection placed in 3 national retail accounts</h3>
+        <p class="case-block-text">Monsoon Reverie debuted at Lakme Fashion Week Preview and was picked up by three retail buyers within six weeks. The standardised tech packs enabled the manufacturer to complete bulk production 11 days ahead of schedule. The collection was subsequently covered in Vogue India's digital edition as a standout example of sustainable luxury production.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-portrait reveal visible">
+      <div class="about-portrait-inner">
+        <div class="portrait-initials">VJ</div>
+        <!-- Subtle geometric pattern -->
+        <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.04;" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <line x1="0" y1="0" x2="400" y2="500" stroke="#0a0a0a" stroke-width="1"></line>
+          <line x1="100" y1="0" x2="400" y2="400" stroke="#0a0a0a" stroke-width="1"></line>
+          <line x1="200" y1="0" x2="400" y2="300" stroke="#0a0a0a" stroke-width="1"></line>
+          <line x1="300" y1="0" x2="400" y2="200" stroke="#0a0a0a" stroke-width="1"></line>
+          <line x1="0" y1="100" x2="300" y2="500" stroke="#0a0a0a" stroke-width="1"></line>
+          <line x1="0" y1="200" x2="200" y2="500" stroke="#0a0a0a" stroke-width="1"></line>
+        </svg>
+      </div>
+      <div class="about-portrait-tag">Fashion Designer</div>
+    </div>
+
+    <div class="about-text-area">
+      <span class="section-label reveal visible">04 / About</span>
+      <p class="about-intro reveal reveal-delay-1 visible">"I design collections that are as beautiful to wear as they are to produce."</p>
+      <p class="about-body reveal reveal-delay-2 visible">
+        Vivek Jha is a Mumbai-based fashion designer and merchandiser with over seven years of experience taking collections from sketchpad to sales floor. Trained at NIFT Mumbai, he has collaborated with independent labels, export houses, and D2C brands across India and the Middle East.<br><br>
+        His practice sits at the intersection of design vision and commercial reality — creating garments that honour craft traditions while meeting the demands of modern retail. He writes tight tech packs, manages supplier relationships, and briefs production teams with equal fluency.
+      </p>
+
+      <div class="skills-grid reveal reveal-delay-3 visible">
+        <div class="skill-item">
+          <span class="skill-name">Fashion Design</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Merchandising</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Production Dev.</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Tech Packs</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Trend Research</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div>
+          </div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Supplier Mgmt.</span>
+          <div class="skill-dots">
+            <div class="dot filled"></div><div class="dot filled"></div><div class="dot filled"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="contact-bg"></div>
+  <span class="section-label" style="display:block;text-align:center;margin-bottom:0.5rem;">05 / Contact</span>
+  <h2 class="contact-headline">Let's Work <em>Together</em></h2>
+  <p class="contact-sub">Available for collection design, merchandising consultancy, and production development. Based in Mumbai — working internationally.</p>
+  <div class="contact-buttons">
+    <a href="mailto:vivek@vivekjha.com" class="btn-primary">
+      Get In Touch
+      <svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2">
+        <line x1="0" y1="5" x2="12" y2="5"></line>
+        <polyline points="8,1 12,5 8,9"></polyline>
+      </svg>
+    </a>
+    <a href="#work" class="btn-outline">View Portfolio</a>
+  </div>
+  <a class="contact-email" href="mailto:vivek@vivekjha.com" style="display:block;">vivek@vivekjha.com</a>
+</section>
+
+<!-- Footer -->
+<footer>
+  <span>© 2025 Vivek Jha. All rights reserved.</span>
+  <div class="footer-links">
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Behance</a>
+  </div>
+  <span>Mumbai, India</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+    ring.style.left = mx + 'px';
+    ring.style.top = my + 'px';
+  });
+  document.querySelectorAll('a, button, .collection-card').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+
+</body></html>
